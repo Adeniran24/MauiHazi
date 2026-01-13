@@ -1,36 +1,80 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="DNDMobileMaui.MainPage"
+             x:Class="MauiHazi.MainPage"
              BackgroundColor="White">
     <ScrollView>
         <VerticalStackLayout Spacing="20" Padding="24">
             <Frame BackgroundColor="{StaticResource PrimaryLight}"
-             CornerRadius="24"
-             Padding="24">
+                   CornerRadius="24"
+                   Padding="24">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Welcome!" Style="{StaticResource TitleLabel}" />
-                    <Label Text="We recreated the Expo starter screen in MAUI." Style="{StaticResource BodyLabel}" />
+                    <Label Text="Mobil alkalmazás terv" Style="{StaticResource TitleLabel}" />
+                    <Label Text="UI/UX tervezési minták mobilra optimalizálva, két nézőponttal." Style="{StaticResource BodyLabel}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="{StaticResource PrimaryDark}" CornerRadius="18" Padding="16">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Határidő: január 14." TextColor="White" FontAttributes="Bold" />
+                    <Label Text="A cél: görgethető élmény, objektum listával és világos feladatleírással." TextColor="White" />
                 </VerticalStackLayout>
             </Frame>
 
             <VerticalStackLayout Spacing="12">
-                <Label Text="Step 1: Try it" Style="{StaticResource SubtitleLabel}" />
-                <Label Text="Edit MainPage.xaml to see changes and reload the app." Style="{StaticResource BodyLabel}" />
+                <Label Text="Objektum lista (UI/UX minták)" Style="{StaticResource SubtitleLabel}" />
+                <CollectionView ItemsSource="{Binding DesignPatterns}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame CornerRadius="16" Padding="16" BackgroundColor="#F6F7F9" Margin="0,0,0,12">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                                    <Label Text="{Binding Description}" Style="{StaticResource BodyLabel}" />
+                                    <Label Text="{Binding MobileTip}" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="12">
-                <Label Text="Step 2: Explore" Style="{StaticResource SubtitleLabel}" />
-                <Label Text="Add pages, navigation, and services in AppShell and MauiProgram." Style="{StaticResource BodyLabel}" />
+                <Label Text="Felhasználói nézőpont" Style="{StaticResource SubtitleLabel}" />
+                <CollectionView ItemsSource="{Binding UserPerspective}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame CornerRadius="16" Padding="16" BackgroundColor="#FFFFFF" BorderColor="#E5E7EB" Margin="0,0,0,12">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="{Binding Title}" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                                    <Label Text="{Binding Detail}" Style="{StaticResource BodyLabel}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="12">
-                <Label Text="Step 3: Get a fresh start" Style="{StaticResource SubtitleLabel}" />
-                <Label Text="Once you're ready, extend this layout with your own content." Style="{StaticResource BodyLabel}" />
+                <Label Text="Fejlesztői nézőpont" Style="{StaticResource SubtitleLabel}" />
+                <CollectionView ItemsSource="{Binding DeveloperPerspective}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame CornerRadius="16" Padding="16" BackgroundColor="#FFFFFF" BorderColor="#E5E7EB" Margin="0,0,0,12">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="{Binding Title}" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                                    <Label Text="{Binding Detail}" Style="{StaticResource BodyLabel}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
             </VerticalStackLayout>
 
-            <Frame BackgroundColor="{StaticResource PrimaryDark}" CornerRadius="18" Padding="16">
-                <Label Text="Next: wire up data, icons, and platform-specific polish." TextColor="White" />
+            <Frame BackgroundColor="{StaticResource PrimaryLight}" CornerRadius="18" Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Következő lépések" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                    <Label Text="Validáljuk a prototípust mobilon, majd finomítjuk a navigációt, tipográfiát és interakciókat." Style="{StaticResource BodyLabel}" />
+                </VerticalStackLayout>
             </Frame>
         </VerticalStackLayout>
     </ScrollView>
