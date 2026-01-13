@@ -1,6 +1,6 @@
 ﻿using Microsoft.Maui.Controls;
 
-namespace DNDMobileMaui
+namespace MauiHazi
 {
     public partial class MainPage : ContentPage
     {

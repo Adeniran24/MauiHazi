@@ -1,4 +1,4 @@
-﻿namespace DNDMobileMaui;
+﻿namespace MauiHazi;
 
 public static class MauiProgram
 {
